@@ -5,159 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>FBF Tech — অ্যাডমিন ড্যাশবোর্ড</title>
 <style>
-/* ============ THEME TOKENS ============ */
+/* ============================================================
+   THEME TOKENS
+============================================================ */
 :root{
   --accent:#4f46e5;
-  --accent-2:#6366f1;
+  --accent-2:#7c3aed;
   --accent-soft:rgba(79,70,229,.10);
-  --bg:#f4f6fb;
+  --bg:#f2f4fa;
   --surface:#ffffff;
-  --surface-2:#f7f8fc;
-  --text:#0f172a;
+  --surface-2:#f6f7fc;
+  --text:#0e1424;
   --muted:#697089;
-  --border:#e6e9f2;
-  --shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -20px rgba(15,23,42,.28);
-  --topbar-bg:rgba(255,255,255,.82);
+  --border:#e5e8f2;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 16px 34px -24px rgba(15,23,42,.30);
+  --shadow-lg:0 28px 60px -32px rgba(15,23,42,.40);
+  --topbar-bg:rgba(255,255,255,.80);
   --green:#059669;  --green-bg:rgba(5,150,105,.10);
-  --amber:#b45309;  --amber-bg:rgba(245,158,11,.14);
+  --amber:#b45309;  --amber-bg:rgba(245,158,11,.15);
   --red:#dc2626;    --red-bg:rgba(239,68,68,.12);
   --blue:#2563eb;   --blue-bg:rgba(59,130,246,.12);
-  --radius:16px;
+  --radius:18px;
+  --img-ph:#eef1f9;
 }
 [data-theme="dark"]{
   --accent:#818cf8;
-  --accent-2:#a5b4fc;
+  --accent-2:#a78bfa;
   --accent-soft:rgba(129,140,248,.14);
-  --bg:#0b0e14;
-  --surface:#141922;
-  --surface-2:#1a202c;
-  --text:#e7eaf3;
+  --bg:#080b12;
+  --surface:#111722;
+  --surface-2:#171e2b;
+  --text:#e8ecf6;
   --muted:#8b94ab;
-  --border:#242b39;
-  --shadow:0 1px 2px rgba(0,0,0,.35), 0 18px 36px -22px rgba(0,0,0,.75);
-  --topbar-bg:rgba(20,25,34,.82);
+  --border:#232b3a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 38px -24px rgba(0,0,0,.85);
+  --shadow-lg:0 30px 64px -34px rgba(0,0,0,.95);
+  --topbar-bg:rgba(17,23,34,.82);
   --green:#34d399;  --green-bg:rgba(52,211,153,.14);
   --amber:#fbbf24;  --amber-bg:rgba(251,191,36,.14);
   --red:#f87171;    --red-bg:rgba(248,113,113,.14);
   --blue:#60a5fa;   --blue-bg:rgba(96,165,250,.14);
+  --img-ph:#1b2331;
 }
 
-/* ============ BASE ============ */
+/* ============================================================
+   BASE
+============================================================ */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{
   font-family:"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Segoe UI",system-ui,-apple-system,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  font-size:14.5px;
-  line-height:1.5;
+  background:var(--bg);color:var(--text);font-size:14.5px;line-height:1.55;
   -webkit-font-smoothing:antialiased;
   transition:background .25s ease,color .25s ease;
 }
 [hidden]{display:none !important}
-button{font-family:inherit}
-input,select,textarea{font-family:inherit}
+button,input{font-family:inherit}
+button{color:inherit}
+img{display:block}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
 ::-webkit-scrollbar-track{background:transparent}
 
-/* ============ LAYOUT ============ */
+/* ============================================================
+   LAYOUT
+============================================================ */
 .app{display:flex;min-height:100vh}
 
-/* ---- SIDEBAR ---- */
+/* ---------------- SIDEBAR ---------------- */
 .sidebar{
-  width:264px;flex:0 0 264px;
+  width:266px;flex:0 0 266px;
   background:var(--surface);
   border-right:1px solid var(--border);
   display:flex;flex-direction:column;
   padding:22px 16px 18px;
-  position:sticky;top:0;height:100vh;
-  z-index:70;
-  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  position:sticky;top:0;height:100vh;z-index:70;
+  transition:transform .32s cubic-bezier(.4,0,.2,1);
 }
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 22px}
 .brand-logo{
-  width:42px;height:42px;border-radius:13px;flex:0 0 42px;
+  width:44px;height:44px;border-radius:14px;flex:0 0 44px;
   background:linear-gradient(135deg,var(--accent),var(--accent-2));
   display:grid;place-items:center;color:#fff;
-  box-shadow:0 10px 22px -12px var(--accent);
+  box-shadow:0 12px 24px -12px var(--accent);
 }
 .brand-text strong{display:block;font-size:16px;letter-spacing:.2px}
-.brand-text span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.4px}
+.brand-text span{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.18em;font-weight:700}
 
 .nav-label{
-  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);padding:0 14px;margin:6px 0 10px;opacity:.75;
+  font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);padding:0 14px;margin:6px 0 10px;opacity:.7;
 }
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav-item{
   display:flex;align-items:center;gap:12px;
-  padding:11px 14px;border-radius:12px;border:none;background:none;
+  padding:11px 14px;border-radius:13px;border:none;background:none;
   width:100%;text-align:left;cursor:pointer;
   color:var(--muted);font-size:14.5px;font-weight:600;
   transition:background .18s,color .18s,transform .18s;
 }
 .nav-item svg{flex:0 0 19px;opacity:.9}
-.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item:hover{background:var(--surface-2);color:var(--text);transform:translateX(2px)}
 .nav-item.active{
-  background:var(--accent);color:#fff;
-  box-shadow:0 12px 22px -14px var(--accent);
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;box-shadow:0 14px 26px -16px var(--accent);
 }
 [data-theme="dark"] .nav-item.active{
   background:var(--accent-soft);color:var(--accent);box-shadow:none;
 }
 .nav-badge{
-  margin-left:auto;font-size:11.5px;font-weight:700;
+  margin-left:auto;font-size:11.5px;font-weight:800;
   background:var(--amber-bg);color:var(--amber);
-  padding:2px 8px;border-radius:99px;
+  padding:2px 9px;border-radius:99px;
 }
-.nav-item.active .nav-badge{background:rgba(255,255,255,.22);color:#fff}
+.nav-item.active .nav-badge{background:rgba(255,255,255,.24);color:#fff}
 [data-theme="dark"] .nav-item.active .nav-badge{background:var(--amber-bg);color:var(--amber)}
 
 .sidebar-foot{margin-top:auto;padding-top:18px}
 .store-card{
-  background:var(--surface-2);
-  border:1px solid var(--border);
-  border-radius:14px;padding:14px;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:16px;padding:14px;cursor:pointer;transition:.18s;
 }
+.store-card:hover{border-color:var(--accent)}
 .store-card .st-top{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-bg)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-bg);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--green-bg)}50%{box-shadow:0 0 0 7px transparent}}
 .store-card p{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
 
-/* ---- MAIN ---- */
+/* ---------------- TOPBAR ---------------- */
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-
-/* ---- TOPBAR ---- */
 .topbar{
   position:sticky;top:0;z-index:50;
-  height:76px;display:flex;align-items:center;gap:14px;
-  padding:0 26px;
+  height:76px;display:flex;align-items:center;gap:14px;padding:0 26px;
   background:var(--topbar-bg);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--border);
 }
 .icon-btn{
-  width:42px;height:42px;border-radius:12px;flex:0 0 42px;
+  width:42px;height:42px;border-radius:13px;flex:0 0 42px;
   display:grid;place-items:center;
   background:var(--surface);border:1px solid var(--border);
-  color:var(--muted);cursor:pointer;position:relative;
-  transition:.18s;
+  color:var(--muted);cursor:pointer;position:relative;transition:.18s;
 }
 .icon-btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 .menu-btn{display:none}
 
-.search{
-  flex:1;max-width:440px;position:relative;display:flex;align-items:center;
-}
+.search{flex:1;max-width:440px;position:relative;display:flex;align-items:center}
 .search svg{position:absolute;left:14px;color:var(--muted);pointer-events:none}
 .search input{
-  width:100%;height:44px;border-radius:12px;
-  border:1px solid var(--border);
-  background:var(--surface);
-  color:var(--text);
-  padding:0 16px 0 42px;font-size:14px;outline:none;
-  transition:.18s;
+  width:100%;height:44px;border-radius:13px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  padding:0 16px 0 42px;font-size:14px;outline:none;transition:.18s;
 }
 .search input::placeholder{color:var(--muted);opacity:.85}
 .search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
@@ -169,18 +167,18 @@ input,select,textarea{font-family:inherit}
   background:var(--red);border:2px solid var(--surface);
 }
 .notif-panel{
-  position:absolute;right:0;top:54px;width:320px;
+  position:absolute;right:0;top:54px;width:330px;
   background:var(--surface);border:1px solid var(--border);
-  border-radius:16px;box-shadow:var(--shadow);
+  border-radius:18px;box-shadow:var(--shadow-lg);
   padding:8px;opacity:0;visibility:hidden;transform:translateY(-8px);
   transition:.2s;z-index:100;
 }
 .notif-panel.show{opacity:1;visibility:visible;transform:translateY(0)}
-.notif-panel h4{font-size:13px;padding:10px 12px 8px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.notif-item{display:flex;gap:10px;padding:10px 12px;border-radius:11px;cursor:pointer;transition:.15s}
+.notif-panel h4{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px 8px;color:var(--muted)}
+.notif-item{display:flex;gap:11px;padding:10px 12px;border-radius:12px;cursor:pointer;transition:.15s}
 .notif-item:hover{background:var(--surface-2)}
 .notif-item .ni-ico{
-  width:34px;height:34px;flex:0 0 34px;border-radius:10px;
+  width:36px;height:36px;flex:0 0 36px;border-radius:11px;
   display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);
 }
 .notif-item p{font-size:13px;font-weight:600;line-height:1.4}
@@ -189,142 +187,190 @@ input,select,textarea{font-family:inherit}
 .admin{
   display:flex;align-items:center;gap:10px;
   padding:6px 14px 6px 6px;border-radius:99px;
-  border:1px solid var(--border);background:var(--surface);cursor:pointer;
-  transition:.18s;
+  border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:.18s;
 }
 .admin:hover{border-color:var(--accent);background:var(--accent-soft)}
 .admin-avatar{
-  width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+  width:36px;height:36px;flex:0 0 36px;border-radius:50%;overflow:hidden;
   background:linear-gradient(135deg,var(--accent),var(--accent-2));
-  color:#fff;display:grid;place-items:center;font-weight:700;font-size:13.5px;
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:13.5px;
 }
+.admin-avatar img{width:100%;height:100%;object-fit:cover}
 .admin-info strong{display:block;font-size:13.5px;line-height:1.25}
 .admin-info span{display:block;font-size:11.5px;color:var(--muted)}
 
-/* ---- CONTENT ---- */
+/* ---------------- CONTENT ---------------- */
 .content{padding:26px;max-width:1560px;width:100%;margin:0 auto}
 
 .page-head{
   display:flex;align-items:flex-end;justify-content:space-between;
   gap:16px;flex-wrap:wrap;margin-bottom:22px;
 }
-.page-head h1{font-size:24px;letter-spacing:-.3px;font-weight:700}
+.page-head h1{font-size:25px;letter-spacing:-.4px;font-weight:800}
 .page-head p{color:var(--muted);font-size:13.5px;margin-top:4px}
 
 .btn{
   display:inline-flex;align-items:center;gap:8px;
-  height:42px;padding:0 18px;border-radius:11px;
-  font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid transparent;
-  transition:.18s;
+  height:42px;padding:0 18px;border-radius:12px;
+  font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:.18s;
 }
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 22px -14px var(--accent)}
-.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
-[data-theme="dark"] .btn-primary{color:#0b0e14}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  box-shadow:0 14px 26px -16px var(--accent);
+}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .btn-ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 
-/* ---- STAT CARDS ---- */
+/* ---------------- HERO BANNER ---------------- */
+.hero{
+  position:relative;border-radius:22px;overflow:hidden;
+  background:linear-gradient(118deg,#4f46e5 0%,#6d28d9 48%,#2563eb 100%);
+  color:#fff;padding:26px 28px;margin-bottom:22px;
+  display:flex;align-items:center;gap:26px;
+  box-shadow:0 30px 60px -36px rgba(79,70,229,.95);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(680px 240px at 92% -10%, rgba(255,255,255,.26), transparent 62%);
+}
+.hero-txt{flex:1;min-width:0;position:relative;z-index:2}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+  padding:5px 13px;border-radius:99px;margin-bottom:12px;
+}
+.hero h2{font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.3}
+.hero p{font-size:13.5px;opacity:.9;margin-top:7px;max-width:520px}
+.hero-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.hero-btn{
+  display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 18px;
+  border-radius:11px;font-size:13px;font-weight:800;cursor:pointer;border:none;
+  background:#fff;color:#3730a3;transition:.18s;
+}
+.hero-btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(0,0,0,.5)}
+.hero-btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.hero-img{
+  width:236px;height:142px;flex:0 0 236px;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.3);position:relative;z-index:2;
+  box-shadow:0 20px 40px -20px rgba(0,0,0,.6);
+}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+
+/* ---------------- STAT CARDS ---------------- */
 .stats-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));
   gap:18px;margin-bottom:22px;
 }
 .stat-card{
   background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:20px;
-  box-shadow:var(--shadow);
-  transition:transform .2s,box-shadow .2s;
+  border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
 }
-.stat-card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -26px rgba(15,23,42,.45)}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(79,70,229,.35)}
 .stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .stat-icon{
-  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
   background:var(--accent-soft);color:var(--accent);
 }
 .stat-icon.green{background:var(--green-bg);color:var(--green)}
 .stat-icon.amber{background:var(--amber-bg);color:var(--amber)}
 .stat-icon.blue{background:var(--blue-bg);color:var(--blue)}
-.delta{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.delta{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
 .delta.up{background:var(--green-bg);color:var(--green)}
 .delta.down{background:var(--red-bg);color:var(--red)}
 .stat-label{font-size:13px;color:var(--muted);font-weight:600}
-.stat-value{font-size:26px;font-weight:700;letter-spacing:-.5px;margin-top:2px}
+.stat-value{font-size:27px;font-weight:800;letter-spacing:-.8px;margin-top:2px}
 .stat-foot{font-size:12px;color:var(--muted);margin-top:8px}
 
-/* ---- CARDS ---- */
+/* ---------------- CARDS ---------------- */
 .card{
   background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);box-shadow:var(--shadow);
-  overflow:hidden;
+  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
 }
 .card-head{
   display:flex;align-items:center;justify-content:space-between;
   gap:14px;flex-wrap:wrap;padding:18px 20px 0;
 }
-.card-title{font-size:16px;font-weight:700;letter-spacing:-.2px}
+.card-title{font-size:16px;font-weight:800;letter-spacing:-.25px}
 .card-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
 .card-link{
-  font-size:13px;font-weight:700;color:var(--accent);cursor:pointer;
-  background:none;border:none;padding:4px 0;
+  font-size:13px;font-weight:800;color:var(--accent);cursor:pointer;
+  background:none;border:none;padding:4px 0;transition:.15s;
 }
-.card-link:hover{text-decoration:underline}
+.card-link:hover{text-decoration:underline;transform:translateX(2px)}
 .pad{padding:20px}
 
-/* ---- CHART ---- */
-.chart-wrap{position:relative;height:300px;margin:16px 12px 10px}
+/* ---------------- CHART ---------------- */
+.chart-wrap{position:relative;height:302px;margin:16px 12px 10px}
 #salesChart{width:100%;height:100%;display:block;cursor:crosshair}
 .chart-tip{
-  position:absolute;left:0;top:0;pointer-events:none;
-  opacity:0;transform:translate(-50%,-118%);
+  position:absolute;left:0;top:0;pointer-events:none;opacity:0;
+  transform:translate(-50%,-118%);
   background:var(--text);color:var(--surface);
-  padding:8px 13px;border-radius:11px;font-size:12.5px;font-weight:700;
+  padding:8px 14px;border-radius:12px;font-size:12.5px;font-weight:700;
   white-space:nowrap;transition:opacity .15s;z-index:5;
-  box-shadow:0 10px 24px -10px rgba(0,0,0,.5);
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.55);
 }
 .segmented{
-  display:inline-flex;gap:2px;padding:3px;border-radius:11px;
-  background:var(--surface-2);border:1px solid var(--border);
+  display:inline-flex;gap:2px;padding:3px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--border);flex-wrap:wrap;
 }
 .seg{
-  border:none;background:none;padding:7px 15px;border-radius:8px;
+  border:none;background:none;padding:7px 15px;border-radius:9px;
   font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;transition:.16s;
 }
-.seg.active{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(15,23,42,.12)}
+.seg:hover{color:var(--text)}
+.seg.active{background:var(--surface);color:var(--text);box-shadow:0 1px 5px rgba(15,23,42,.14)}
 [data-theme="dark"] .seg.active{background:var(--accent-soft);color:var(--accent)}
 
-/* ---- GRIDS ---- */
+/* ---------------- GRIDS ---------------- */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .mb-20{margin-bottom:20px}
 
-/* ---- TABLE ---- */
+/* ---------------- TABLE ---------------- */
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.8px;min-width:640px}
+table{width:100%;border-collapse:collapse;font-size:13.8px;min-width:660px}
 thead th{
-  text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  text-align:left;font-size:11px;font-weight:800;letter-spacing:.08em;
   text-transform:uppercase;color:var(--muted);
   padding:13px 18px;background:var(--surface-2);
-  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  white-space:nowrap;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);white-space:nowrap;
 }
-tbody td{padding:13px 18px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody td{padding:12px 18px;border-bottom:1px solid var(--border);vertical-align:middle}
 tbody tr:last-child td{border-bottom:none}
 tbody tr{transition:background .15s}
 tbody tr:hover{background:var(--surface-2)}
-.order-id{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.order-id{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
 .cust{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap}
-.avatar{
-  width:32px;height:32px;flex:0 0 32px;border-radius:50%;
-  background:var(--accent-soft);color:var(--accent);
-  display:grid;place-items:center;font-size:13px;font-weight:700;
-}
-.amount{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.muted{color:var(--muted)}
-.empty{padding:40px 18px;text-align:center;color:var(--muted);font-size:13.5px}
 
-/* ---- BADGES ---- */
+/* -- image thumbnails -- */
+.thumb{
+  width:44px;height:44px;flex:0 0 44px;border-radius:12px;overflow:hidden;
+  background:var(--img-ph);border:1px solid var(--border);
+  display:grid;place-items:center;color:var(--accent);
+}
+.thumb img{width:100%;height:100%;object-fit:cover}
+
+.avatar{
+  width:34px;height:34px;flex:0 0 34px;border-radius:50%;overflow:hidden;
+  background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font-size:13px;font-weight:800;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+.prod-cell{display:flex;align-items:center;gap:11px;min-width:0}
+.prod-cell span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.amount{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--muted)}
+.empty{padding:42px 18px;text-align:center;color:var(--muted);font-size:13.5px}
+
+/* ---------------- BADGES ---------------- */
 .badge{
   display:inline-flex;align-items:center;gap:6px;
-  font-size:11.8px;font-weight:700;padding:5px 11px;border-radius:99px;
-  white-space:nowrap;
+  font-size:11.8px;font-weight:800;padding:5px 11px;border-radius:99px;white-space:nowrap;
 }
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .badge.pending{background:var(--amber-bg);color:var(--amber)}
@@ -334,16 +380,11 @@ tbody tr:hover{background:var(--surface-2)}
 .badge.low{background:var(--red-bg);color:var(--red)}
 .badge.ok{background:var(--green-bg);color:var(--green)}
 
-/* ---- THUMB / LISTS ---- */
-.thumb{
-  width:42px;height:42px;flex:0 0 42px;border-radius:12px;
-  display:grid;place-items:center;
-  background:var(--accent-soft);color:var(--accent);
-}
+/* ---------------- LISTS ---------------- */
 .list{list-style:none;padding:8px 10px 12px}
 .rank-row,.stock-row{
   display:flex;align-items:center;gap:12px;
-  padding:11px 10px;border-radius:12px;transition:background .16s;
+  padding:11px 10px;border-radius:13px;transition:background .16s;
 }
 .rank-row:hover,.stock-row:hover{background:var(--surface-2)}
 .rank{
@@ -353,52 +394,57 @@ tbody tr:hover{background:var(--surface-2)}
 .rank-row:nth-child(1) .rank{color:var(--accent)}
 .rank-info,.stock-info{min-width:0;flex:1}
 .rank-info strong,.stock-info strong{
-  display:block;font-size:13.5px;font-weight:600;
+  display:block;font-size:13.5px;font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .rank-info span,.stock-info span{font-size:11.8px;color:var(--muted)}
-.rank-val{font-size:13.5px;font-weight:700;white-space:nowrap}
+.rank-val{font-size:13.5px;font-weight:800;white-space:nowrap}
 .bar{
   height:6px;border-radius:99px;background:var(--surface-2);
   overflow:hidden;margin-top:6px;border:1px solid var(--border);
 }
-.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .5s}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .55s}
 .bar i.warn{background:var(--red)}
 .bar i.mid{background:var(--amber)}
 
-/* ---- PRODUCTS VIEW ---- */
-.products-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:18px;
-}
+/* ---------------- PRODUCTS GRID ---------------- */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 .product-card{
   background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
-  transition:transform .2s,box-shadow .2s;
+  border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);
+  transition:transform .24s,box-shadow .24s,border-color .24s;
 }
-.product-card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -26px rgba(15,23,42,.45)}
-.product-thumb{
-  height:104px;border-radius:13px;display:grid;place-items:center;
-  background:var(--surface-2);border:1px solid var(--border);
-  color:var(--accent);margin-bottom:14px;
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(79,70,229,.35)}
+.p-thumb{
+  height:172px;border-radius:14px;overflow:hidden;position:relative;
+  background:var(--img-ph);border:1px solid var(--border);margin-bottom:14px;
 }
+.p-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.product-card:hover .p-thumb img{transform:scale(1.09)}
+.p-thumb::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,12,22,.42),transparent 55%);
+  opacity:0;transition:opacity .3s;
+}
+.product-card:hover .p-thumb::after{opacity:1}
 .cat-tag{
-  display:inline-block;font-size:11px;font-weight:700;
+  display:inline-block;font-size:10.8px;font-weight:800;letter-spacing:.04em;
   color:var(--accent);background:var(--accent-soft);
-  padding:3px 10px;border-radius:99px;margin-bottom:8px;
+  padding:4px 11px;border-radius:99px;margin-bottom:9px;
 }
-.product-card h4{font-size:14.2px;font-weight:700;line-height:1.4;min-height:40px}
-.product-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
-.price{font-size:15px;font-weight:800;color:var(--text)}
-.stock-pill{font-size:11.5px;font-weight:700;color:var(--muted)}
+.product-card h4{font-size:14.2px;font-weight:700;line-height:1.45;min-height:41px}
+.product-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
+.price{font-size:15.5px;font-weight:800;color:var(--text)}
+.stock-pill{font-size:11.5px;font-weight:800;color:var(--muted)}
 .stock-pill.low{color:var(--red)}
 
-/* ---- SETTINGS ---- */
+/* ---------------- SETTINGS ---------------- */
 .settings-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field span{font-size:12.5px;font-weight:700;color:var(--muted)}
 .field input{
-  height:44px;border-radius:11px;border:1px solid var(--border);
+  height:44px;border-radius:12px;border:1px solid var(--border);
   background:var(--surface-2);color:var(--text);
   padding:0 14px;font-size:13.8px;outline:none;transition:.16s;
 }
@@ -413,44 +459,35 @@ tbody tr:hover{background:var(--surface-2)}
 .switch{position:relative;display:inline-block;width:46px;height:26px;flex:0 0 46px}
 .switch input{opacity:0;width:0;height:0}
 .switch span{
-  position:absolute;inset:0;background:var(--border);border-radius:99px;
-  cursor:pointer;transition:.22s;
+  position:absolute;inset:0;background:var(--border);border-radius:99px;cursor:pointer;transition:.22s;
 }
 .switch span::before{
   content:"";position:absolute;width:20px;height:20px;border-radius:50%;
-  left:3px;top:3px;background:#fff;transition:.22s;
-  box-shadow:0 1px 3px rgba(0,0,0,.25);
+  left:3px;top:3px;background:#fff;transition:.22s;box-shadow:0 1px 3px rgba(0,0,0,.28);
 }
 .switch input:checked + span{background:var(--accent)}
 .switch input:checked + span::before{transform:translateX(20px)}
 
-/* ---- OVERLAY / TOAST ---- */
+/* ---------------- OVERLAY / TOAST ---------------- */
 .overlay{
   position:fixed;inset:0;background:rgba(6,10,20,.5);
   opacity:0;visibility:hidden;transition:.25s;z-index:65;
   -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
 }
 .overlay.show{opacity:1;visibility:visible}
-
 .toast{
   position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);
   background:var(--text);color:var(--surface);
-  padding:12px 22px;border-radius:12px;font-size:13.5px;font-weight:700;
-  box-shadow:0 18px 40px -16px rgba(0,0,0,.5);
+  padding:12px 22px;border-radius:13px;font-size:13.5px;font-weight:700;
+  box-shadow:0 18px 40px -16px rgba(0,0,0,.55);
   opacity:0;visibility:hidden;transition:.28s;z-index:200;
 }
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
-/* ---- RESPONSIVE ---- */
-@media (max-width:1180px){
-  .settings-grid{grid-template-columns:1fr}
-}
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width:1180px){ .settings-grid{grid-template-columns:1fr} }
 @media (max-width:1024px){
-  .sidebar{
-    position:fixed;left:0;top:0;height:100vh;
-    transform:translateX(-100%);
-    box-shadow:0 0 60px rgba(0,0,0,.28);
-  }
+  .sidebar{position:fixed;left:0;top:0;height:100vh;transform:translateX(-100%);box-shadow:0 0 70px rgba(0,0,0,.35)}
   .sidebar.open{transform:translateX(0)}
   .menu-btn{display:grid}
   .content{padding:20px}
@@ -459,14 +496,19 @@ tbody tr:hover{background:var(--surface-2)}
   .admin{padding:5px;border-radius:50%}
   .grid-2{grid-template-columns:1fr}
 }
+@media (max-width:820px){ .hero-img{display:none} }
 @media (max-width:720px){
   .search{max-width:none}
-  .page-head h1{font-size:20px}
+  .page-head h1{font-size:21px}
   .stat-value{font-size:23px}
   .hide-sm{display:none}
-  .chart-wrap{height:250px}
+  .chart-wrap{height:252px}
   .form-grid{grid-template-columns:1fr}
+  .hero{padding:22px;border-radius:18px}
+  .hero h2{font-size:18px}
   .topbar-right .icon-btn:first-child{display:none}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .p-thumb{height:132px}
 }
 </style>
 </head>
@@ -476,11 +518,11 @@ tbody tr:hover{background:var(--surface-2)}
 
 <div class="app">
 
-  <!-- ================= SIDEBAR ================= -->
+  <!-- ==================== SIDEBAR ==================== -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand-logo">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="4" width="20" height="13" rx="2"/><path d="M2 20h20"/>
         </svg>
       </div>
@@ -506,7 +548,7 @@ tbody tr:hover{background:var(--surface-2)}
           <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
         </svg>
         অর্ডার
-        <span class="nav-badge" id="orderBadge">23</span>
+        <span class="nav-badge" id="orderBadge">২৩</span>
       </button>
 
       <button class="nav-item" data-view="products">
@@ -535,19 +577,18 @@ tbody tr:hover{background:var(--surface-2)}
     </nav>
 
     <div class="sidebar-foot">
-      <div class="store-card">
+      <div class="store-card" id="storeCard">
         <div class="st-top"><span class="pulse"></span> স্টোর অনলাইন</div>
         <p>সব সার্ভিস স্বাভাবিক। সর্বশেষ সিঙ্ক: এইমাত্র</p>
       </div>
     </div>
   </aside>
 
-  <!-- ================= MAIN ================= -->
+  <!-- ==================== MAIN ==================== -->
   <div class="main">
 
-    <!-- TOPBAR -->
     <header class="topbar">
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খুলুন">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
         </svg>
@@ -561,7 +602,7 @@ tbody tr:hover{background:var(--surface-2)}
       </div>
 
       <div class="topbar-right">
-        <button class="icon-btn" id="themeBtn" aria-label="থিম পরিবর্তন" title="ডার্ক মোড">
+        <button class="icon-btn" id="themeBtn" aria-label="থিম" title="ডার্ক মোড">
           <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
@@ -587,13 +628,13 @@ tbody tr:hover{background:var(--surface-2)}
             </div>
             <div class="notif-item">
               <div class="ni-ico">👤</div>
-              <div><p>৭ জন নতুন কাস্টমার যুক্ত হয়েছেন</p><span>১ ঘন্টা আগে</span></div>
+              <div><p>৭ জন নতুন কাস্টমার যুক্ত হয়েছেন</p><span>১ ঘণ্টা আগে</span></div>
             </div>
           </div>
         </div>
 
         <div class="admin" id="adminBtn">
-          <span class="admin-avatar">ফা</span>
+          <span class="admin-avatar" id="adminAvatar">ফা</span>
           <div class="admin-info">
             <strong>ফাহিম আহমেদ</strong>
             <span>সুপার অ্যাডমিন</span>
@@ -604,8 +645,23 @@ tbody tr:hover{background:var(--surface-2)}
 
     <main class="content" id="content">
 
-      <!-- ============ DASHBOARD VIEW ============ -->
+      <!-- ================= DASHBOARD ================= -->
       <section class="view" data-view="dashboard">
+
+        <!-- HERO -->
+        <div class="hero">
+          <div class="hero-txt">
+            <span class="hero-pill">⚡ আজকের স্পটলাইট</span>
+            <h2>ASUS ROG Strix G16 — গেমারদের প্রথম পছন্দ</h2>
+            <p>এই মাসে ৩৮টি ইউনিট বিক্রি হয়েছে। স্টকে মাত্র ৪টি বাকি — দ্রুত রিস্টক করুন!</p>
+            <div class="hero-actions">
+              <button class="hero-btn" data-goto="products">ইনভেন্টরি দেখুন</button>
+              <button class="hero-btn ghost" onclick="toast('ক্যাম্পেইন তৈরি হচ্ছে ✓')">ক্যাম্পেইন চালান</button>
+            </div>
+          </div>
+          <div class="hero-img" id="heroImg"></div>
+        </div>
+
         <div class="page-head">
           <div>
             <h1>ড্যাশবোর্ড</h1>
@@ -628,11 +684,11 @@ tbody tr:hover{background:var(--surface-2)}
                   <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
                 </svg>
               </div>
-              <span class="delta up">↑ 18.2%</span>
+              <span class="delta up">↑ ১৮.২%</span>
             </div>
             <p class="stat-label">আজকের বিক্রি</p>
-            <h3 class="stat-value">৳1,32,900</h3>
-            <p class="stat-foot">গতকালের চেয়ে ৳20,400 বেশি</p>
+            <h3 class="stat-value">৳১,৩২,৯০০</h3>
+            <p class="stat-foot">গতকালের চেয়ে ৳২০,৪০০ বেশি</p>
           </article>
 
           <article class="stat-card">
@@ -643,10 +699,10 @@ tbody tr:hover{background:var(--surface-2)}
                   <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
                 </svg>
               </div>
-              <span class="delta up">↑ 6.4%</span>
+              <span class="delta up">↑ ৬.৪%</span>
             </div>
             <p class="stat-label">মোট অর্ডার</p>
-            <h3 class="stat-value">1,284</h3>
+            <h3 class="stat-value">১,২৮৪</h3>
             <p class="stat-foot">এই মাসে ২১৭টি অর্ডার</p>
           </article>
 
@@ -658,10 +714,10 @@ tbody tr:hover{background:var(--surface-2)}
                   <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
                 </svg>
               </div>
-              <span class="delta up">↑ 12.5%</span>
+              <span class="delta up">↑ ১২.৫%</span>
             </div>
             <p class="stat-label">নতুন কাস্টমার</p>
-            <h3 class="stat-value">48</h3>
+            <h3 class="stat-value">৪৮</h3>
             <p class="stat-foot">এই সপ্তাহে ১৩৯ জন রেজিস্টার্ড</p>
           </article>
 
@@ -672,10 +728,10 @@ tbody tr:hover{background:var(--surface-2)}
                   <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>
                 </svg>
               </div>
-              <span class="delta down">↓ 3.1%</span>
+              <span class="delta down">↓ ৩.১%</span>
             </div>
             <p class="stat-label">পেন্ডিং অর্ডার</p>
-            <h3 class="stat-value">23</h3>
+            <h3 class="stat-value">২৩</h3>
             <p class="stat-foot">৮টি অর্ডার আজ শিপিং হবে</p>
           </article>
         </div>
@@ -713,7 +769,7 @@ tbody tr:hover{background:var(--surface-2)}
                 <tr>
                   <th>অর্ডার আইডি</th>
                   <th>কাস্টমার</th>
-                  <th class="hide-sm">প্রোডাক্ট</th>
+                  <th>প্রোডাক্ট</th>
                   <th>পরিমাণ</th>
                   <th>স্ট্যাটাস</th>
                   <th class="hide-sm">তারিখ</th>
@@ -748,7 +804,7 @@ tbody tr:hover{background:var(--surface-2)}
         </div>
       </section>
 
-      <!-- ============ ORDERS VIEW ============ -->
+      <!-- ================= ORDERS ================= -->
       <section class="view" data-view="orders" hidden>
         <div class="page-head">
           <div>
@@ -771,7 +827,7 @@ tbody tr:hover{background:var(--surface-2)}
                 <tr>
                   <th>অর্ডার আইডি</th>
                   <th>কাস্টমার</th>
-                  <th class="hide-sm">প্রোডাক্ট</th>
+                  <th>প্রোডাক্ট</th>
                   <th>পরিমাণ</th>
                   <th>স্ট্যাটাস</th>
                   <th class="hide-sm">তারিখ</th>
@@ -783,7 +839,7 @@ tbody tr:hover{background:var(--surface-2)}
         </article>
       </section>
 
-      <!-- ============ PRODUCTS VIEW ============ -->
+      <!-- ================= PRODUCTS ================= -->
       <section class="view" data-view="products" hidden>
         <div class="page-head">
           <div>
@@ -800,7 +856,7 @@ tbody tr:hover{background:var(--surface-2)}
         <div class="products-grid" id="productsGrid"></div>
       </section>
 
-      <!-- ============ CUSTOMERS VIEW ============ -->
+      <!-- ================= CUSTOMERS ================= -->
       <section class="view" data-view="customers" hidden>
         <div class="page-head">
           <div>
@@ -827,7 +883,7 @@ tbody tr:hover{background:var(--surface-2)}
         </article>
       </section>
 
-      <!-- ============ SETTINGS VIEW ============ -->
+      <!-- ================= SETTINGS ================= -->
       <section class="view" data-view="settings" hidden>
         <div class="page-head">
           <div>
@@ -883,39 +939,28 @@ tbody tr:hover{background:var(--surface-2)}
 <div class="toast" id="toast"></div>
 
 <script>
-/* =========================================================
+/* ============================================================
    STATE
-========================================================= */
-const state = {
-  view: 'dashboard',
-  theme: 'light',
-  range: 'week',
-  filter: 'all',
-  search: ''
-};
+============================================================ */
+const state = { view:'dashboard', theme:'light', range:'week', filter:'all', search:'' };
 
-/* =========================================================
-   HELPERS
-========================================================= */
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
 const money = n => '৳' + n.toLocaleString('en-IN');
 const bnNum = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-const initial = name => (name || '').trim().charAt(0);
+const initial = n => (n || '').trim().charAt(0);
 
-function getCss(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
-function hexA(hex, a) {
-  let h = hex.replace('#', '').trim();
+function getCss(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function hexA(hex, a){
+  let h = hex.replace('#','').trim();
   if (h.length === 3) h = h.split('').map(c => c + c).join('');
   const n = parseInt(h, 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
 }
 
 let toastTimer = null;
-function toast(msg) {
+function toast(msg){
   const t = $('#toast');
   t.textContent = msg;
   t.classList.add('show');
@@ -923,260 +968,276 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-/* =========================================================
-   SVG PRODUCT ICONS  (fully offline, no image files)
-========================================================= */
-const ICONS = {
-  laptop: `
-    <rect x="8" y="11" width="48" height="31" rx="4"/>
-    <rect x="14" y="17" width="36" height="19" rx="2" fill="currentColor" stroke="none" opacity=".16"/>
-    <rect x="3" y="46" width="58" height="6" rx="3"/>`,
-  monitor: `
-    <rect x="5" y="9" width="54" height="33" rx="4"/>
-    <rect x="11" y="15" width="42" height="21" rx="2" fill="currentColor" stroke="none" opacity=".16"/>
-    <rect x="27" y="42" width="10" height="7" rx="2"/>
-    <rect x="17" y="49" width="30" height="5" rx="2.5"/>`,
-  keyboard: `
-    <rect x="3" y="18" width="58" height="28" rx="5"/>
-    <g fill="currentColor" stroke="none" opacity=".55">
-      <rect x="9" y="24" width="8" height="5" rx="1.6"/><rect x="21" y="24" width="8" height="5" rx="1.6"/>
-      <rect x="33" y="24" width="8" height="5" rx="1.6"/><rect x="45" y="24" width="8" height="5" rx="1.6"/>
-      <rect x="9" y="33" width="8" height="5" rx="1.6"/><rect x="21" y="33" width="8" height="5" rx="1.6"/>
-      <rect x="33" y="33" width="8" height="5" rx="1.6"/><rect x="45" y="33" width="8" height="5" rx="1.6"/>
-      <rect x="20" y="40" width="24" height="4" rx="1.6"/>
-    </g>`,
-  mouse: `
-    <path d="M32 6c-9 0-16 8-16 18v16c0 12 7 20 16 20s16-8 16-20V24c0-10-7-18-16-18z"/>
-    <path d="M32 6v18"/>`,
-  gpu: `
-    <rect x="3" y="17" width="58" height="28" rx="4"/>
-    <circle cx="20" cy="31" r="7.5"/><circle cx="44" cy="31" r="7.5"/>
-    <path d="M8 45v6M56 45v6"/>`,
-  headset: `
-    <path d="M12 40V31a20 20 0 0 1 40 0v9"/>
-    <rect x="6" y="35" width="11" height="18" rx="4.5"/>
-    <rect x="47" y="35" width="11" height="18" rx="4.5"/>
-    <path d="M53 53c0 5-5 7-11 7"/>`,
-  ssd: `
-    <rect x="6" y="16" width="52" height="32" rx="5"/>
-    <rect x="13" y="23" width="16" height="11" rx="2" fill="currentColor" stroke="none" opacity=".22"/>
-    <rect x="13" y="38" width="38" height="4" rx="2" fill="currentColor" stroke="none" opacity=".28"/>
-    <path d="M36 23h15"/>`,
-  ram: `
-    <rect x="3" y="22" width="58" height="20" rx="3"/>
-    <g fill="currentColor" stroke="none" opacity=".25">
-      <rect x="9" y="27" width="11" height="10" rx="2"/>
-      <rect x="24" y="27" width="11" height="10" rx="2"/>
-      <rect x="39" y="27" width="11" height="10" rx="2"/>
-    </g>
-    <path d="M8 42v5M18 42v5M28 42v5M38 42v5M48 42v5M58 42v5"/>`,
-  router: `
-    <rect x="5" y="28" width="54" height="18" rx="4"/>
-    <path d="M16 28V12M48 28V12"/>
-    <circle cx="16" cy="12" r="2.4" fill="currentColor" stroke="none"/>
-    <circle cx="48" cy="12" r="2.4" fill="currentColor" stroke="none"/>
-    <path d="M12 37h6M24 37h6M36 37h6M48 37h6"/>`,
-  cooler: `
-    <rect x="7" y="7" width="50" height="50" rx="6"/>
-    <circle cx="32" cy="32" r="15"/>
-    <circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/>
-    <path d="M32 17v6M32 41v6M17 32h6M41 32h6"/>`,
-  box: `
-    <rect x="8" y="14" width="48" height="36" rx="4"/>
-    <path d="M8 24h48M24 14v36"/>`
-};
-
-function iconSVG(kind, size) {
-  const body = ICONS[kind] || ICONS.box;
-  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="none"
-    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
-    aria-hidden="true">${body}</svg>`;
+/* ============================================================
+   IMAGE HELPERS
+   — every <img> carries a data-URI fallback so the page still
+     looks complete even if the photo can't be downloaded.
+============================================================ */
+const fbCache = {};
+function fallbackURI(label, c1, c2, w, h, fs){
+  w = w || 400; h = h || 300; fs = fs || 26;
+  const key = label + c1 + c2 + w;
+  if (fbCache[key]) return fbCache[key];
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+      </linearGradient></defs>
+      <rect width="${w}" height="${h}" fill="url(#g)"/>
+      <text x="50%" y="50%" dy=".35em" font-family="Segoe UI,Arial,sans-serif"
+        font-size="${fs}" font-weight="700" fill="rgba(255,255,255,.9)"
+        text-anchor="middle">${label}</text>
+    </svg>`;
+  const uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  fbCache[key] = uri;
+  return uri;
 }
 
-/* =========================================================
+function imgTag(src, fb, alt, cls){
+  return `<img src="${src}" data-fb="${fb}" alt="${alt}" loading="lazy" decoding="async"
+    class="${cls || ''}" onerror="this.onerror=null;this.src=this.dataset.fb">`;
+}
+
+/* ============================================================
    DATA
-========================================================= */
+============================================================ */
 const products = [
-  { id:'p1',  name:'ASUS ROG Strix G16 (2024)',      cat:'ল্যাপটপ',        price:185000, stock:4,  sold:38,  icon:'laptop'   },
-  { id:'p2',  name:'Samsung Odyssey G5 27" মনিটর',   cat:'মনিটর',          price:42500,  stock:12, sold:64,  icon:'monitor'  },
-  { id:'p3',  name:'Logitech MX Master 3S',          cat:'মাউস',           price:9800,   stock:3,  sold:112, icon:'mouse'    },
-  { id:'p4',  name:'Keychron K8 Pro মেকানিক্যাল',    cat:'কীবোর্ড',        price:12500,  stock:18, sold:87,  icon:'keyboard' },
-  { id:'p5',  name:'NVIDIA RTX 4070 Super 12GB',     cat:'গ্রাফিক্স কার্ড', price:95000,  stock:2,  sold:21,  icon:'gpu'      },
-  { id:'p6',  name:'Corsair Vengeance 16GB DDR5',    cat:'র‍্যাম',           price:7200,   stock:25, sold:143, icon:'ram'      },
-  { id:'p7',  name:'Samsung 980 Pro 1TB NVMe SSD',   cat:'স্টোরেজ',        price:11900,  stock:8,  sold:96,  icon:'ssd'      },
-  { id:'p8',  name:'TP-Link Archer AX55 রাউটার',     cat:'নেটওয়ার্কিং',    price:8500,   stock:15, sold:58,  icon:'router'   },
-  { id:'p9',  name:'HyperX Cloud III হেডসেট',        cat:'হেডসেট',         price:6800,   stock:6,  sold:74,  icon:'headset'  },
-  { id:'p10', name:'DeepCool AK620 কুলার',           cat:'কুলিং',          price:5500,   stock:1,  sold:33,  icon:'cooler'   }
+  { id:'p1',  name:'ASUS ROG Strix G16 (2024)',     cat:'ল্যাপটপ',         price:185000, stock:4,  sold:38,
+    img:'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=900&q=70' },
+  { id:'p2',  name:'Samsung Odyssey G5 27" মনিটর',  cat:'মনিটর',           price:42500,  stock:12, sold:64,
+    img:'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=70' },
+  { id:'p3',  name:'Logitech MX Master 3S',         cat:'মাউস',            price:9800,   stock:3,  sold:112,
+    img:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=900&q=70' },
+  { id:'p4',  name:'Keychron K8 Pro মেকানিক্যাল',   cat:'কীবোর্ড',         price:12500,  stock:18, sold:87,
+    img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=70' },
+  { id:'p5',  name:'NVIDIA RTX 4070 Super 12GB',    cat:'গ্রাফিক্স কার্ড',  price:95000,  stock:2,  sold:21,
+    img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=70' },
+  { id:'p6',  name:'Corsair Vengeance 16GB DDR5',   cat:'র‍্যাম',            price:7200,   stock:25, sold:143,
+    img:'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=900&q=70' },
+  { id:'p7',  name:'Samsung 980 Pro 1TB NVMe SSD',  cat:'স্টোরেজ',         price:11900,  stock:8,  sold:96,
+    img:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=70' },
+  { id:'p8',  name:'TP-Link Archer AX55 রাউটার',    cat:'নেটওয়ার্কিং',     price:8500,   stock:15, sold:58,
+    img:'https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=900&q=70' },
+  { id:'p9',  name:'HyperX Cloud III হেডসেট',       cat:'হেডসেট',          price:6800,   stock:6,  sold:74,
+    img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=70' },
+  { id:'p10', name:'DeepCool AK620 কুলার',          cat:'কুলিং',           price:5500,   stock:1,  sold:33,
+    img:'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=900&q=70' },
+  { id:'p11', name:'MacBook Air M3 13"',            cat:'ল্যাপটপ',         price:152000, stock:7,  sold:29,
+    img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=70' },
+  { id:'p12', name:'Dell XPS 15 (2024)',            cat:'ল্যাপটপ',         price:210000, stock:5,  sold:17,
+    img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=70' },
+  { id:'p13', name:'LG UltraGear 24" 165Hz',        cat:'মনিটর',           price:31500,  stock:9,  sold:52,
+    img:'https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=900&q=70' }
 ];
 
 const orders = [
-  { id:'FBF-2041', customer:'রাফিদ হাসান',        product:'ASUS ROG Strix G16',        amount:185000, status:'delivered',  date:'14 Nov 2024' },
-  { id:'FBF-2040', customer:'তানজিলা আক্তার',      product:'Samsung Odyssey G5 27"',    amount:42500,  status:'pending',    date:'14 Nov 2024' },
-  { id:'FBF-2039', customer:'সাদমান রহমান',       product:'NVIDIA RTX 4070 Super',     amount:95000,  status:'processing', date:'13 Nov 2024' },
-  { id:'FBF-2038', customer:'নুসরাত জাহান',       product:'Keychron K8 Pro',           amount:12500,  status:'delivered',  date:'13 Nov 2024' },
-  { id:'FBF-2037', customer:'আরিফুল ইসলাম',       product:'Logitech MX Master 3S',     amount:9800,   status:'cancelled',  date:'13 Nov 2024' },
-  { id:'FBF-2036', customer:'মেহেদী হাসান',       product:'Samsung 980 Pro 1TB NVMe',  amount:11900,  status:'pending',    date:'12 Nov 2024' },
-  { id:'FBF-2035', customer:'ফারিয়া তাসনিম',      product:'HyperX Cloud III',          amount:6800,   status:'delivered',  date:'12 Nov 2024' },
-  { id:'FBF-2034', customer:'শাকিব খান',          product:'TP-Link Archer AX55',       amount:8500,   status:'processing', date:'12 Nov 2024' },
-  { id:'FBF-2033', customer:'জান্নাতুল ফেরদৌস',   product:'Corsair Vengeance 16GB',    amount:7200,   status:'delivered',  date:'11 Nov 2024' },
-  { id:'FBF-2032', customer:'তামিম ইকবাল',         product:'DeepCool AK620 কুলার',      amount:5500,   status:'cancelled',  date:'11 Nov 2024' },
-  { id:'FBF-2031', customer:'সাবরিনা চৌধুরী',      product:'ASUS ROG Strix G16',        amount:185000, status:'pending',    date:'11 Nov 2024' },
-  { id:'FBF-2030', customer:'রাকিব হাসান',         product:'Samsung Odyssey G5 27"',    amount:42500,  status:'delivered',  date:'10 Nov 2024' }
+  { id:'FBF-2041', customer:'রাফিদ হাসান',      pid:'p1',  amount:185000, status:'delivered',  date:'14 Nov 2024' },
+  { id:'FBF-2040', customer:'তানজিলা আক্তার',   pid:'p2',  amount:42500,  status:'pending',    date:'14 Nov 2024' },
+  { id:'FBF-2039', customer:'সাদমান রহমান',     pid:'p5',  amount:95000,  status:'processing', date:'13 Nov 2024' },
+  { id:'FBF-2038', customer:'নুসরাত জাহান',     pid:'p4',  amount:12500,  status:'delivered',  date:'13 Nov 2024' },
+  { id:'FBF-2037', customer:'আরিফুল ইসলাম',     pid:'p3',  amount:9800,   status:'cancelled',  date:'13 Nov 2024' },
+  { id:'FBF-2036', customer:'মেহেদী হাসান',     pid:'p7',  amount:11900,  status:'pending',    date:'12 Nov 2024' },
+  { id:'FBF-2035', customer:'ফারিয়া তাসনিম',    pid:'p9',  amount:6800,   status:'delivered',  date:'12 Nov 2024' },
+  { id:'FBF-2034', customer:'শাকিব খান',        pid:'p8',  amount:8500,   status:'processing', date:'12 Nov 2024' },
+  { id:'FBF-2033', customer:'জান্নাতুল ফেরদৌস', pid:'p6',  amount:7200,   status:'delivered',  date:'11 Nov 2024' },
+  { id:'FBF-2032', customer:'তামিম ইকবাল',      pid:'p10', amount:5500,   status:'cancelled',  date:'11 Nov 2024' },
+  { id:'FBF-2031', customer:'সাবরিনা চৌধুরী',   pid:'p1',  amount:185000, status:'pending',    date:'11 Nov 2024' },
+  { id:'FBF-2030', customer:'রাকিব হাসান',      pid:'p13', amount:31500,  status:'delivered',  date:'10 Nov 2024' },
+  { id:'FBF-2029', customer:'ইমরান চৌধুরী',     pid:'p11', amount:152000, status:'processing', date:'10 Nov 2024' },
+  { id:'FBF-2028', customer:'তাসনিয়া রহমান',   pid:'p12', amount:210000, status:'delivered',  date:'09 Nov 2024' }
 ];
 
 const customers = [
-  { name:'রাফিদ হাসান',      email:'rafid.hasan@gmail.com',    phone:'01711-234567', orders:12, spent:412000, joined:'12 Apr 2023' },
-  { name:'তানজিলা আক্তার',    email:'tanjila.akter@yahoo.com',  phone:'01812-889900', orders:7,  spent:96500,  joined:'03 Jun 2023' },
-  { name:'সাদমান রহমান',     email:'sadman.rahman@gmail.com',  phone:'01911-456123', orders:19, spent:738400, joined:'21 Jan 2023' },
-  { name:'নুসরাত জাহান',     email:'nusrat.jahan@gmail.com',   phone:'01611-778899', orders:5,  spent:62400,  joined:'14 Sep 2023' },
-  { name:'আরিফুল ইসলাম',     email:'ariful.islam@outlook.com', phone:'01722-334455', orders:9,  spent:158700, joined:'07 Feb 2023' },
-  { name:'মেহেদী হাসান',     email:'mehedi.hasan@gmail.com',   phone:'01511-223344', orders:3,  spent:35800,  joined:'29 Nov 2023' },
-  { name:'ফারিয়া তাসনিম',    email:'faria.tasnim@gmail.com',   phone:'01811-667788', orders:6,  spent:47100,  joined:'16 Mar 2023' },
-  { name:'শাকিব খান',        email:'shakib.khan@gmail.com',    phone:'01922-119988', orders:11, spent:203500, joined:'08 Dec 2023' }
+  { name:'রাফিদ হাসান',      email:'rafid.hasan@gmail.com',    phone:'01711-234567', orders:12, spent:412000, joined:'12 Apr 2023',
+    img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=70' },
+  { name:'তানজিলা আক্তার',   email:'tanjila.akter@yahoo.com',  phone:'01812-889900', orders:7,  spent:96500,  joined:'03 Jun 2023',
+    img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=70' },
+  { name:'সাদমান রহমান',     email:'sadman.rahman@gmail.com',  phone:'01911-456123', orders:19, spent:738400, joined:'21 Jan 2023',
+    img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=70' },
+  { name:'নুসরাত জাহান',     email:'nusrat.jahan@gmail.com',   phone:'01611-778899', orders:5,  spent:62400,  joined:'14 Sep 2023',
+    img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=70' },
+  { name:'আরিফুল ইসলাম',     email:'ariful.islam@outlook.com', phone:'01722-334455', orders:9,  spent:158700, joined:'07 Feb 2023',
+    img:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=70' },
+  { name:'মেহেদী হাসান',     email:'mehedi.hasan@gmail.com',   phone:'01511-223344', orders:3,  spent:35800,  joined:'29 Nov 2023',
+    img:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=70' },
+  { name:'ফারিয়া তাসনিম',   email:'faria.tasnim@gmail.com',   phone:'01811-667788', orders:6,  spent:47100,  joined:'16 Mar 2023',
+    img:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=70' },
+  { name:'শাকিব খান',        email:'shakib.khan@gmail.com',    phone:'01922-119988', orders:11, spent:203500, joined:'08 Dec 2023',
+    img:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=200&q=70' }
 ];
 
 const STATUS = {
-  pending:    { label: 'পেন্ডিং',    cls: 'pending'    },
-  processing: { label: 'প্রসেসিং',   cls: 'processing' },
-  delivered:  { label: 'ডেলিভারড',  cls: 'delivered'  },
-  cancelled:  { label: 'বাতিল',      cls: 'cancelled'  }
+  pending:    { label:'পেন্ডিং',   cls:'pending'    },
+  processing: { label:'প্রসেসিং',  cls:'processing' },
+  delivered:  { label:'ডেলিভারড', cls:'delivered'  },
+  cancelled:  { label:'বাতিল',     cls:'cancelled'  }
 };
 
-/* =========================================================
+const productById = id => products.find(p => p.id === id) || products[0];
+
+/* ============================================================
+   RENDER — IMAGES
+============================================================ */
+function productThumb(pid, size){
+  const p = productById(pid);
+  const fb = fallbackURI(p.cat, '#6366f1', '#312e81', 200, 200, 22);
+  return `<span class="thumb" style="width:${size}px;height:${size}px;flex:0 0 ${size}px">
+            ${imgTag(p.img, fb, p.name)}
+          </span>`;
+}
+
+function customerAvatar(name, img){
+  const fb = fallbackURI(initial(name), '#4f46e5', '#7c3aed', 120, 120, 52);
+  return `<span class="avatar">${imgTag(img, fb, name)}</span>`;
+}
+
+/* ============================================================
    RENDER — ORDERS
-========================================================= */
-function orderRowHTML(o) {
+============================================================ */
+function orderRowHTML(o){
   const st = STATUS[o.status];
+  const p  = productById(o.pid);
   return `<tr>
     <td><span class="order-id">#${o.id}</span></td>
-    <td><div class="cust"><span class="avatar">${initial(o.customer)}</span>${o.customer}</div></td>
-    <td class="hide-sm">${o.product}</td>
+    <td><div class="cust">${customerAvatar(o.customer)}${o.customer}</div></td>
+    <td>
+      <div class="prod-cell">
+        ${productThumb(o.pid, 44)}
+        <span>${p.name}</span>
+      </div>
+    </td>
     <td class="amount">${money(o.amount)}</td>
     <td><span class="badge ${st.cls}">${st.label}</span></td>
     <td class="hide-sm muted">${o.date}</td>
   </tr>`;
 }
 
-function matchesSearch(o, q) {
-  if (!q) return true;
-  return (o.id + ' ' + o.customer + ' ' + o.product).toLowerCase().includes(q);
-}
+const matchesSearch = (o, q) =>
+  !q || (o.id + ' ' + o.customer + ' ' + productById(o.pid).name).toLowerCase().includes(q);
 
-function renderRecentOrders() {
-  const q = state.search;
-  const rows = orders.filter(o => matchesSearch(o, q)).slice(0, 6);
+function renderRecentOrders(){
+  const rows = orders.filter(o => matchesSearch(o, state.search)).slice(0, 6);
   $('#recentOrdersBody').innerHTML = rows.length
     ? rows.map(orderRowHTML).join('')
     : `<tr><td colspan="6" class="empty">কোনো অর্ডার পাওয়া যায়নি</td></tr>`;
 }
 
-function renderOrdersView() {
-  const q = state.search;
+function renderOrdersView(){
   const rows = orders.filter(o =>
-    matchesSearch(o, q) && (state.filter === 'all' || o.status === state.filter)
+    matchesSearch(o, state.search) && (state.filter === 'all' || o.status === state.filter)
   );
   $('#allOrdersBody').innerHTML = rows.length
     ? rows.map(orderRowHTML).join('')
     : `<tr><td colspan="6" class="empty">এই ফিল্টারে কোনো অর্ডার নেই</td></tr>`;
 }
 
-/* =========================================================
+/* ============================================================
    RENDER — TOP PRODUCTS & LOW STOCK
-========================================================= */
-function renderTopProducts() {
+============================================================ */
+function renderTopProducts(){
   const q = state.search;
   const top = [...products]
     .filter(p => !q || p.name.toLowerCase().includes(q))
     .sort((a, b) => b.sold - a.sold)
     .slice(0, 5);
 
-  $('#topProductsList').innerHTML = top.length ? top.map((p, i) => `
-    <li class="rank-row">
-      <span class="rank">${i + 1}</span>
-      <div class="thumb">${iconSVG(p.icon, 24)}</div>
+  $('#topProductsList').innerHTML = top.length ? top.map((p, i) => {
+    const fb = fallbackURI(p.cat, '#6366f1', '#312e81', 200, 200, 22);
+    return `<li class="rank-row">
+      <span class="rank">${bnNum(i + 1)}</span>
+      <span class="thumb" style="width:46px;height:46px;flex:0 0 46px">${imgTag(p.img, fb, p.name)}</span>
       <div class="rank-info">
         <strong>${p.name}</strong>
         <span>${bnNum(p.sold)}টি বিক্রি হয়েছে</span>
       </div>
       <span class="rank-val">${money(p.price)}</span>
-    </li>`).join('')
-    : `<li class="empty">কোনো প্রোডাক্ট পাওয়া যায়নি</li>`;
+    </li>`;
+  }).join('') : `<li class="empty">কোনো প্রোডাক্ট পাওয়া যায়নি</li>`;
 }
 
-function renderLowStock() {
+function renderLowStock(){
   const q = state.search;
   const low = products
-    .filter(p => p.stock <= 6 && (!q || p.name.toLowerCase().includes(q)))
+    .filter(p => p.stock <= 8 && (!q || p.name.toLowerCase().includes(q)))
     .sort((a, b) => a.stock - b.stock);
 
   $('#lowStockList').innerHTML = low.length ? low.map(p => {
     const pct = Math.min(100, Math.round((p.stock / 10) * 100));
-    const cls = p.stock <= 2 ? 'warn' : (p.stock <= 4 ? 'mid' : '');
+    const cls = p.stock <= 2 ? 'warn' : (p.stock <= 5 ? 'mid' : '');
+    const fb  = fallbackURI(p.cat, '#ef4444', '#7f1d1d', 200, 200, 22);
     return `<li class="stock-row">
-      <div class="thumb">${iconSVG(p.icon, 24)}</div>
+      <span class="thumb" style="width:46px;height:46px;flex:0 0 46px">${imgTag(p.img, fb, p.name)}</span>
       <div class="stock-info">
         <strong>${p.name}</strong>
         <div class="bar"><i class="${cls}" style="width:${Math.max(pct, 8)}%"></i></div>
       </div>
-      <span class="badge low">${bnNum(p.stock)}টি বাকি</span>
+      <span class="badge low">${bnNum(p.stock)}টি</span>
     </li>`;
-  }).join('')
-    : `<li class="empty">সব প্রোডাক্টের স্টক পর্যাপ্ত ✓</li>`;
+  }).join('') : `<li class="empty">সব প্রোডাক্টের স্টক পর্যাপ্ত ✓</li>`;
 }
 
-/* =========================================================
+/* ============================================================
    RENDER — PRODUCTS VIEW
-========================================================= */
-function renderProductsView() {
+============================================================ */
+function renderProductsView(){
   const q = state.search;
   const list = products.filter(p =>
     !q || (p.name + ' ' + p.cat).toLowerCase().includes(q)
   );
-  $('#productsGrid').innerHTML = list.length ? list.map(p => `
-    <article class="product-card">
-      <div class="product-thumb">${iconSVG(p.icon, 58)}</div>
+  $('#productsGrid').innerHTML = list.length ? list.map(p => {
+    const fb = fallbackURI(p.cat, '#6366f1', '#312e81', 600, 420, 30);
+    return `<article class="product-card">
+      <div class="p-thumb">${imgTag(p.img, fb, p.name)}</div>
       <span class="cat-tag">${p.cat}</span>
       <h4>${p.name}</h4>
       <div class="product-meta">
         <span class="price">${money(p.price)}</span>
         <span class="stock-pill ${p.stock <= 6 ? 'low' : ''}">স্টক: ${bnNum(p.stock)}</span>
       </div>
-    </article>`).join('')
-    : `<div class="empty">কোনো প্রোডাক্ট পাওয়া যায়নি</div>`;
+    </article>`;
+  }).join('') : `<div class="empty">কোনো প্রোডাক্ট পাওয়া যায়নি</div>`;
 }
 
-/* =========================================================
+/* ============================================================
    RENDER — CUSTOMERS VIEW
-========================================================= */
-function renderCustomersView() {
+============================================================ */
+function renderCustomersView(){
   const q = state.search;
   const list = customers.filter(c =>
     !q || (c.name + ' ' + c.email + ' ' + c.phone).toLowerCase().includes(q)
   );
   $('#customersBody').innerHTML = list.length ? list.map(c => `
     <tr>
-      <td><div class="cust"><span class="avatar">${initial(c.name)}</span>${c.name}</div></td>
+      <td><div class="cust">${customerAvatar(c.name, c.img)}${c.name}</div></td>
       <td class="hide-sm muted">${c.email}</td>
       <td class="hide-sm muted">${c.phone}</td>
-      <td><strong>${c.orders}</strong></td>
+      <td><strong>${bnNum(c.orders)}</strong></td>
       <td class="amount">${money(c.spent)}</td>
       <td class="hide-sm muted">${c.joined}</td>
     </tr>`).join('')
     : `<tr><td colspan="6" class="empty">কোনো কাস্টমার পাওয়া যায়নি</td></tr>`;
 }
 
-/* =========================================================
+/* ============================================================
+   HERO + ADMIN IMAGES
+============================================================ */
+(function injectStaticImages(){
+  const heroSrc = 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=900&q=70';
+  $('#heroImg').innerHTML = imgTag(heroSrc, fallbackURI('ROG G16', '#4f46e5', '#0f172a', 600, 400, 30), 'ASUS ROG Strix G16');
+
+  const adminSrc = 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=70';
+  const av = $('#adminAvatar');
+  av.innerHTML = imgTag(adminSrc, fallbackURI('ফা', '#4f46e5', '#7c3aed', 120, 120, 52), 'ফাহিম আহমেদ');
+})();
+
+/* ============================================================
    CHART
-========================================================= */
+============================================================ */
 const chartData = {
-  week: {
-    labels: ['শনি', 'রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র'],
-    values: [68500, 92300, 54100, 118700, 76400, 132900, 98600]
-  },
-  month: {
-    labels: ['সপ্তাহ ১', 'সপ্তাহ ২', 'সপ্তাহ ৩', 'সপ্তাহ ৪'],
-    values: [412000, 528000, 486000, 601000]
-  }
+  week:  { labels:['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র'],
+           values:[68500, 92300, 54100, 118700, 76400, 132900, 98600] },
+  month: { labels:['সপ্তাহ ১','সপ্তাহ ২','সপ্তাহ ৩','সপ্তাহ ৪'],
+           values:[412000, 528000, 486000, 601000] }
 };
 
 const canvas = $('#salesChart');
@@ -1185,75 +1246,67 @@ const tipEl = $('#chartTip');
 let chartPoints = [];
 let hoverIndex = -1;
 
-function shortMoney(v) {
+function shortMoney(v){
   if (v >= 100000) return (v / 100000).toFixed(1).replace(/\.0$/, '') + ' লাখ';
   if (v >= 1000)   return Math.round(v / 1000) + 'K';
   return Math.round(v);
 }
-
-function smoothPath(c, pts) {
+function smoothPath(c, pts){
   c.moveTo(pts[0].x, pts[0].y);
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i], p1 = pts[i + 1];
-    const cx = (p0.x + p1.x) / 2;
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[i], p1 = pts[i + 1], cx = (p0.x + p1.x) / 2;
     c.bezierCurveTo(cx, p0.y, cx, p1.y, p1.x, p1.y);
   }
 }
 
-function drawChart() {
+function drawChart(){
   const view = $('.view[data-view="dashboard"]');
   if (!view || view.hidden) return;
 
   const data = chartData[state.range];
-  const values = data.values;
-  const labels = data.labels;
+  const values = data.values, labels = data.labels;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rect = canvas.getBoundingClientRect();
   const W = Math.max(rect.width, 240);
   const H = Math.max(rect.height, 160);
 
-  canvas.width = Math.round(W * dpr);
+  canvas.width  = Math.round(W * dpr);
   canvas.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
 
-  const padL = 58, padR = 16, padT = 20, padB = 36;
+  const padL = 60, padR = 16, padT = 20, padB = 36;
   const cw = W - padL - padR;
   const ch = H - padT - padB;
-
   const maxV = Math.max(...values) * 1.15;
+
   const xFor = i => padL + (values.length === 1 ? cw / 2 : (cw * i) / (values.length - 1));
   const yFor = v => padT + ch - (v / maxV) * ch;
 
   const accent = getCss('--accent');
   const border = getCss('--border');
   const muted  = getCss('--muted');
+  const surface= getCss('--surface');
 
-  /* --- grid + y labels --- */
   ctx.font = '11px "Segoe UI", system-ui, sans-serif';
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
   const steps = 4;
-  for (let i = 0; i <= steps; i++) {
+  for (let i = 0; i <= steps; i++){
     const v = (maxV * i) / steps;
     const y = yFor(v);
     ctx.strokeStyle = border;
     ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(padL, y);
-    ctx.lineTo(W - padR, y);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
     ctx.fillStyle = muted;
     ctx.fillText('৳' + shortMoney(v), padL - 10, y);
   }
 
-  /* --- points --- */
-  chartPoints = values.map((v, i) => ({ x: xFor(i), y: yFor(v), v, label: labels[i] }));
+  chartPoints = values.map((v, i) => ({ x:xFor(i), y:yFor(v), v, label:labels[i] }));
 
-  /* --- area --- */
   const grad = ctx.createLinearGradient(0, padT, 0, padT + ch);
-  grad.addColorStop(0, hexA(accent, 0.30));
+  grad.addColorStop(0, hexA(accent, .32));
   grad.addColorStop(1, hexA(accent, 0));
   ctx.beginPath();
   smoothPath(ctx, chartPoints);
@@ -1263,43 +1316,35 @@ function drawChart() {
   ctx.fillStyle = grad;
   ctx.fill();
 
-  /* --- line --- */
   ctx.beginPath();
   smoothPath(ctx, chartPoints);
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 2.6;
+  ctx.lineWidth = 2.8;
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
   ctx.stroke();
 
-  /* --- dots --- */
   chartPoints.forEach((p, i) => {
     const isHover = i === hoverIndex;
     ctx.beginPath();
     ctx.arc(p.x, p.y, isHover ? 6.5 : 4, 0, Math.PI * 2);
-    ctx.fillStyle = getCss('--surface');
+    ctx.fillStyle = surface;
     ctx.fill();
     ctx.lineWidth = isHover ? 3.4 : 2.6;
     ctx.strokeStyle = accent;
     ctx.stroke();
   });
 
-  /* --- hover guide --- */
-  if (hoverIndex >= 0 && chartPoints[hoverIndex]) {
+  if (hoverIndex >= 0 && chartPoints[hoverIndex]){
     const p = chartPoints[hoverIndex];
     ctx.save();
     ctx.setLineDash([4, 5]);
-    ctx.strokeStyle = hexA(accent, 0.5);
+    ctx.strokeStyle = hexA(accent, .5);
     ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(p.x, padT);
-    ctx.lineTo(p.x, padT + ch);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p.x, padT); ctx.lineTo(p.x, padT + ch); ctx.stroke();
     ctx.restore();
   }
 
-  /* --- x labels --- */
-  ctx.fillStyle = muted;
   ctx.font = '11.5px "Segoe UI", system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
@@ -1309,88 +1354,66 @@ function drawChart() {
   });
 }
 
-/* --- hover interaction --- */
 canvas.addEventListener('mousemove', e => {
   if (!chartPoints.length) return;
   const rect = canvas.getBoundingClientRect();
   const x = e.clientX - rect.left;
-
-  let nearest = 0;
-  let best = Infinity;
+  let nearest = 0, best = Infinity;
   chartPoints.forEach((p, i) => {
     const d = Math.abs(p.x - x);
-    if (d < best) { best = d; nearest = i; }
+    if (d < best){ best = d; nearest = i; }
   });
-
-  if (nearest !== hoverIndex) {
-    hoverIndex = nearest;
-    drawChart();
-  }
-
+  if (nearest !== hoverIndex){ hoverIndex = nearest; drawChart(); }
   const p = chartPoints[hoverIndex];
-  tipEl.innerHTML = `<span style="opacity:.75;font-weight:600">${p.label}</span> &nbsp; ${money(p.v)}`;
+  tipEl.innerHTML = `<span style="opacity:.7">${p.label}</span>&nbsp; ${money(p.v)}`;
   tipEl.style.left = p.x + 'px';
-  tipEl.style.top = p.y + 'px';
+  tipEl.style.top  = p.y + 'px';
   tipEl.style.opacity = '1';
 });
-
 canvas.addEventListener('mouseleave', () => {
   hoverIndex = -1;
   tipEl.style.opacity = '0';
   drawChart();
 });
 
-/* =========================================================
+/* ============================================================
    VIEW SWITCHING
-========================================================= */
-function switchView(name) {
+============================================================ */
+function switchView(name){
   state.view = name;
   $$('.view').forEach(v => { v.hidden = v.dataset.view !== name; });
   $$('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === name));
-
-  if (name === 'dashboard') {
-    requestAnimationFrame(drawChart);
-  }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'dashboard') requestAnimationFrame(drawChart);
+  window.scrollTo({ top:0, behavior:'smooth' });
 }
+$$('.nav-item').forEach(btn => btn.addEventListener('click', () => {
+  switchView(btn.dataset.view); closeSidebar();
+}));
+$$('[data-goto]').forEach(el => el.addEventListener('click', () => switchView(el.dataset.goto)));
 
-$$('.nav-item').forEach(btn => {
-  btn.addEventListener('click', () => {
-    switchView(btn.dataset.view);
-    closeSidebar();
-  });
-});
-
-$$('[data-goto]').forEach(el => {
-  el.addEventListener('click', () => switchView(el.dataset.goto));
-});
-
-/* =========================================================
-   FILTERS / SEGMENTS
-========================================================= */
+/* ============================================================
+   SEGMENTS
+============================================================ */
 $('#rangeSeg').addEventListener('click', e => {
-  const btn = e.target.closest('.seg');
-  if (!btn) return;
+  const btn = e.target.closest('.seg'); if (!btn) return;
   $$('#rangeSeg .seg').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   state.range = btn.dataset.range;
-  hoverIndex = -1;
-  tipEl.style.opacity = '0';
+  hoverIndex = -1; tipEl.style.opacity = '0';
   drawChart();
 });
 
 $('#orderFilters').addEventListener('click', e => {
-  const btn = e.target.closest('.seg');
-  if (!btn) return;
+  const btn = e.target.closest('.seg'); if (!btn) return;
   $$('#orderFilters .seg').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   state.filter = btn.dataset.filter;
   renderOrdersView();
 });
 
-/* =========================================================
+/* ============================================================
    SEARCH
-========================================================= */
+============================================================ */
 $('#searchInput').addEventListener('input', e => {
   state.search = e.target.value.trim().toLowerCase();
   renderRecentOrders();
@@ -1401,54 +1424,44 @@ $('#searchInput').addEventListener('input', e => {
   renderCustomersView();
 });
 
-/* =========================================================
-   SIDEBAR (MOBILE)
-========================================================= */
-const sidebar = $('#sidebar');
-const overlay = $('#overlay');
-
-function openSidebar() {
-  sidebar.classList.add('open');
-  overlay.classList.add('show');
-}
-function closeSidebar() {
-  sidebar.classList.remove('open');
-  overlay.classList.remove('show');
-}
+/* ============================================================
+   SIDEBAR
+============================================================ */
+const sidebar = $('#sidebar'), overlay = $('#overlay');
+function openSidebar(){ sidebar.classList.add('open'); overlay.classList.add('show'); }
+function closeSidebar(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); }
 $('#menuBtn').addEventListener('click', () => {
   sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
 });
 overlay.addEventListener('click', closeSidebar);
 
-/* =========================================================
-   NOTIFICATIONS
-========================================================= */
+/* ============================================================
+   NOTIFICATIONS / MISC
+============================================================ */
 const notifPanel = $('#notifPanel');
 $('#bellBtn').addEventListener('click', e => {
   e.stopPropagation();
   notifPanel.classList.toggle('show');
 });
 document.addEventListener('click', e => {
-  if (!notifPanel.contains(e.target) && !e.target.closest('#bellBtn')) {
+  if (!notifPanel.contains(e.target) && !e.target.closest('#bellBtn'))
     notifPanel.classList.remove('show');
-  }
 });
 $$('.notif-item').forEach(n => n.addEventListener('click', () => {
   notifPanel.classList.remove('show');
   toast('নোটিফিকেশন খোলা হয়েছে');
 }));
-
 $('#adminBtn').addEventListener('click', () => toast('প্রোফাইল পেজ শীঘ্রই আসছে'));
-$$('.store-card')[0].addEventListener('click', () => toast('সিস্টেম স্ট্যাটাস: সব ঠিক আছে ✓'));
+$('#storeCard').addEventListener('click', () => toast('সিস্টেম স্ট্যাটাস: সব ঠিক আছে ✓'));
 
-/* =========================================================
+/* ============================================================
    THEME
-========================================================= */
+============================================================ */
 const themeIcon = $('#themeIcon');
 const MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 const SUN  = '<circle cx="12" cy="12" r="4.5"/><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="3.5" y1="3.5" x2="5.3" y2="5.3"/><line x1="18.7" y1="18.7" x2="20.5" y2="20.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="3.5" y1="20.5" x2="5.3" y2="18.7"/><line x1="18.7" y1="5.3" x2="20.5" y2="3.5"/>';
 
-function setTheme(mode) {
+function setTheme(mode){
   state.theme = mode;
   document.documentElement.setAttribute('data-theme', mode);
   themeIcon.innerHTML = mode === 'dark' ? SUN : MOON;
@@ -1456,15 +1469,17 @@ function setTheme(mode) {
   if (sw) sw.checked = mode === 'dark';
   requestAnimationFrame(drawChart);
 }
-
 $('#themeBtn').addEventListener('click', () => {
   setTheme(state.theme === 'dark' ? 'light' : 'dark');
 });
+$('#darkSwitch').addEventListener('change', e => {
+  setTheme(e.target.checked ? 'dark' : 'light');
+});
 
-/* =========================================================
+/* ============================================================
    INIT
-========================================================= */
-function render() {
+============================================================ */
+function render(){
   renderRecentOrders();
   renderTopProducts();
   renderLowStock();
@@ -1472,23 +1487,14 @@ function render() {
   renderProductsView();
   renderCustomersView();
 }
-
 render();
 setTheme('light');
 
-/* dark switch in settings */
-$('#darkSwitch').addEventListener('change', e => {
-  setTheme(e.target.checked ? 'dark' : 'light');
-});
-
-/* chart resize */
 let resizeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(drawChart, 140);
 });
-
-/* first paint of chart */
 requestAnimationFrame(() => requestAnimationFrame(drawChart));
 window.addEventListener('load', () => requestAnimationFrame(drawChart));
 </script>
